@@ -309,11 +309,7 @@ export default function KeywordFinder() {
     ? '로그인 후 이용 가능합니다'
     : remainingState?.admin
       ? '관리자 모드 (무제한)'
-      : remainingState
-        ? remainingState.remaining <= 0
-          ? '오늘 사용 한도를 모두 사용했어요. 내일 다시 오세요!'
-          : `오늘 ${remainingState.limit - remainingState.remaining}/${remainingState.limit}회 사용 | 잔여: ${remainingState.remaining}회`
-        : '1일 3회 무료';
+      : '분석 1회에 1크레딧이 사용됩니다';
 
   const baseKeywords = featuredGroups?.base?.keywords || [];
   const nicheEnabled = Boolean(featuredGroups?.niche?.enabled);

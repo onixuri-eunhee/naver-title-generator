@@ -389,7 +389,7 @@ export default function BlogWriter() {
         method: 'POST',
         headers: authHeaders(),
         body: JSON.stringify({
-          model: 'claude-sonnet-4-20250514',
+          model: 'claude-sonnet-4-6',
           max_tokens: 8192,
           system: systemPrompt,
           messages: [{ role: 'user', content: userParts.join('\n') }],
@@ -538,7 +538,7 @@ export default function BlogWriter() {
         method: 'POST',
         headers: authHeaders(),
         body: JSON.stringify({
-          model: 'claude-sonnet-4-20250514',
+          model: 'claude-sonnet-4-6',
           max_tokens: 8192,
           system: improveSystem,
           messages: [{ role: 'user', content: userMsg }],
@@ -706,7 +706,7 @@ export default function BlogWriter() {
     if (isAdminMode) return '👑 관리자 모드 (무제한)';
     if (remaining === null) return '남은 횟수 확인 중...';
     if (limit === 0) return '현재 무료 사용이 제한되어 있습니다';
-    return `오늘 남은 횟수: ${remaining}/${limit || '?'}회`;
+    return user ? `남은 크레딧: ${remaining}개` : '로그인 후 이용할 수 있어요';
   })();
   const generateDisabled = loading || (!isAdminMode && remaining !== null && remaining <= 0 && limit !== null);
 
@@ -730,7 +730,7 @@ export default function BlogWriter() {
       <div className={styles.container}>
         {!user && (
           <div className={styles.signupBanner}>
-            회원가입하면 1일 3회 무료 체험 가능! <a href="/signup">가입하기</a>
+            회원가입하면 무료 크레딧 5개를 드려요! <a href="/signup">가입하기</a>
           </div>
         )}
 

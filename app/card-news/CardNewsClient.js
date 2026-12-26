@@ -322,7 +322,7 @@ export default function CardNewsClient() {
       <div className={styles.container}>
         {!user && (
           <div className={styles.signupBanner}>
-            회원가입하면 무료 체험 가능! <a href="/signup">가입하기</a>
+            회원가입하면 무료 크레딧 5개를 드려요! <a href="/signup">가입하기</a>
           </div>
         )}
 

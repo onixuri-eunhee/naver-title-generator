@@ -491,7 +491,7 @@ export default function TitleGenerator() {
               <summary>Q. 이 도구는 무료인가요?</summary>
               <p>
                 네, 제목 생성기는 <strong>무료</strong>로 사용하실 수 있습니다. 회원가입 후 키워드만 입력하면 즉시 사용 가능합니다.
-                블로그 글 작성, 이미지 생성 등 PRO 도구도 가입 시 무료 체험 횟수가 제공됩니다.
+                블로그 글 작성, 이미지 생성 등 PRO 도구는 크레딧으로 이용하며, 가입하면 무료 크레딧 5개를 드립니다.
               </p>
             </details>
           </div>

@@ -592,8 +592,8 @@ export default function BlogImagePro() {
   const remainingText = (() => {
     if (!remainingState) return '남은 횟수 확인 중...';
     if (remainingState.admin) return '관리자 모드 (무제한)';
-    if (remainingState.remaining <= 0) return `오늘 무료 체험 ${remainingState.limit}회를 모두 사용했어요. 내일 다시 오세요!`;
-    return `오늘 무료 체험 ${remainingState.limit - remainingState.remaining}/${remainingState.limit}회 사용`;
+    if (typeof remainingState.remaining !== 'number') return '이미지 생성 1회에 3크레딧이 사용됩니다';
+    return `남은 크레딧: ${remainingState.remaining}개 (이미지 생성 1회 3크레딧)`;
   })();
   const remainingClass = !remainingState
     ? styles.remaining

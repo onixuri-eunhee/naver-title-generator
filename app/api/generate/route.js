@@ -89,8 +89,8 @@ export async function POST(request) {
       return jsonResponse(request, { error: '입력이 너무 깁니다.' }, { status: 400 });
     }
 
-    const ALLOWED_MODELS = ['claude-sonnet-4-20250514', 'claude-haiku-4-5-20251001'];
-    const safeModel = ALLOWED_MODELS.includes(model) ? model : 'claude-sonnet-4-20250514';
+    const ALLOWED_MODELS = ['claude-sonnet-4-6', 'claude-haiku-4-5-20251001'];
+    const safeModel = ALLOWED_MODELS.includes(model) ? model : 'claude-sonnet-4-6';
 
     const MAX_TOKENS_LIMIT = 8192;
     const safeMaxTokens = Math.min(Math.max(parseInt(max_tokens, 10) || 2000, 1), MAX_TOKENS_LIMIT);

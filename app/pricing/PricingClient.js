@@ -149,7 +149,7 @@ export default function PricingClient() {
           <div className={styles.freeBannerInner}>
             <span className={styles.bannerIcon}>✨</span>
             <span>
-              <strong>오픈 기념 한시 무료!</strong> 제목·후킹·스레드 1일 5회, 블로그 글·프리미엄 이미지·카드뉴스·황금키워드 1일 3회 무료로 이용 중입니다.
+              <strong>가입하면 무료 크레딧 5개!</strong> 제목·후킹문구는 로그인하면 1일 5회 무료이고, 나머지 도구는 크레딧으로 이용합니다.
             </span>
           </div>
         </div>
@@ -204,6 +204,10 @@ export default function PricingClient() {
             <div className={styles.usageTable}>
               <h3>크레딧 사용처</h3>
               <div className={styles.usageGrid}>
+                <div className={styles.usageItem}>
+                  <span className={styles.toolName}>스레드 글 생성</span>
+                  <span className={styles.toolCost}>0.5 크레딧</span>
+                </div>
                 <div className={styles.usageItem}>
                   <span className={styles.toolName}>블로그 글 생성</span>
                   <span className={styles.toolCost}>1 크레딧</span>
@@ -265,7 +269,7 @@ export default function PricingClient() {
               <details className={styles.faqItem}>
                 <summary>Q. 무료 체험은 없나요?</summary>
                 <p>
-                  현재 오픈 기념으로 제목·후킹문구·스레드 글 1일 5회, 블로그 글·프리미엄 이미지·카드뉴스·황금키워드 1일 3회를 무료로 이용할 수 있습니다.
+                  회원가입하면 무료 크레딧 5개를 드립니다. 제목·후킹문구는 로그인 후 1일 5회까지 무료이고, 스레드 글·블로그 글·프리미엄 이미지·카드뉴스·황금키워드는 크레딧으로 이용합니다.
                 </p>
               </details>
             </div>

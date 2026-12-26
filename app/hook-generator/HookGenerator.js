@@ -383,7 +383,7 @@ export default function HookGenerator() {
             </details>
             <details className={styles.faqItem} style={{ borderBottom: 'none' }}>
               <summary>무료인가요?</summary>
-              <p>네, 완전 무료입니다. 회원가입 없이 바로 사용하실 수 있습니다.</p>
+              <p>네, 무료입니다. 회원가입 후 로그인하면 하루 5회까지 사용하실 수 있습니다.</p>
             </details>
           </div>
         </div>
