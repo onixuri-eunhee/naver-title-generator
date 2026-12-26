@@ -158,7 +158,7 @@ ${TONE_GUIDE[selectedTone]}
     if (isAdminMode) return '👑 관리자 모드 (무제한)';
     if (remaining === null) return '남은 횟수 확인 중...';
     if (limit === 0) return '현재 무료 사용이 제한되어 있습니다';
-    return `남은 크레딧: ${remaining}개 (글 생성 1회 0.5크레딧)`;
+    return `남은 크레딧: ${remaining}개 (글 생성 1회 1크레딧)`;
   })();
   const generateDisabled = loading || (!isAdminMode && remaining !== null && remaining <= 0 && limit !== null);
 
