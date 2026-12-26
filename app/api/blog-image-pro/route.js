@@ -13,6 +13,7 @@ import { registerFromUrl } from '@/lib/user-images';
 import { checkQuota } from '@/lib/user-quota';
 import { renderToBase64 } from '@/lib/satori-renderer';
 import { renderTemplate } from '@/lib/satori-templates';
+import { IMAGE_PRO_ENABLED } from '@/lib/feature-flags';
 
 export const maxDuration = 300;
 
@@ -559,6 +560,11 @@ export async function GET(request) {
 }
 
 export async function POST(request) {
+  // 종료된 기능 — 인증·크레딧 차감보다 먼저 막는다.
+  if (!IMAGE_PRO_ENABLED) {
+    return jsonResponse(request, { error: '프리미엄 이미지 기능은 종료되었습니다.', code: 'FEATURE_CLOSED' }, { status: 410 });
+  }
+
   let body;
   try {
     body = await request.json();
@@ -1127,6 +1133,9 @@ export async function POST(request) {
         .filter((img) => img.url);
 
       if (validImages.length === 0) {
+        if (creditCharged && sessionEmail) {
+          await refundCredits(sessionEmail, creditCost, 'image-pro-all-failed');
+        }
         return jsonResponse(request, { error: '이미지 생성에 실패했습니다. 잠시 후 다시 시도해주세요.' }, { status: 500 });
       }
 
@@ -1205,6 +1214,9 @@ export async function POST(request) {
 
     const validImages = images.filter((img) => img.url);
     if (validImages.length === 0) {
+      if (creditCharged && sessionEmail) {
+        await refundCredits(sessionEmail, creditCost, 'image-pro-all-failed');
+      }
       return jsonResponse(request, { error: '이미지 생성에 실패했습니다.' }, { status: 500 });
     }
 

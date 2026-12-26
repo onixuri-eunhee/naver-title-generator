@@ -213,10 +213,6 @@ export default function PricingClient() {
                   <span className={styles.toolCost}>1 크레딧</span>
                 </div>
                 <div className={styles.usageItem}>
-                  <span className={styles.toolName}>프리미엄 이미지</span>
-                  <span className={styles.toolCost}>3 크레딧</span>
-                </div>
-                <div className={styles.usageItem}>
                   <span className={styles.toolName}>카드뉴스 생성</span>
                   <span className={styles.toolCost}>
                     1~2 크레딧{' '}
@@ -269,7 +265,7 @@ export default function PricingClient() {
               <details className={styles.faqItem}>
                 <summary>Q. 무료 체험은 없나요?</summary>
                 <p>
-                  회원가입하면 무료 크레딧 5개를 드립니다. 제목·후킹문구는 로그인 후 1일 5회까지 무료이고, 스레드 글·블로그 글·프리미엄 이미지·카드뉴스·황금키워드는 크레딧으로 이용합니다.
+                  회원가입하면 무료 크레딧 5개를 드립니다. 제목·후킹문구는 로그인 후 1일 5회까지 무료이고, 스레드 글·블로그 글·카드뉴스·황금키워드는 크레딧으로 이용합니다.
                 </p>
               </details>
             </div>

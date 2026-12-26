@@ -6,6 +6,7 @@ import { clipCopy } from '@/lib/utils';
 import { getToken } from '@/lib/auth';
 import { useAuth } from '@/components/AuthProvider';
 import styles from './page.module.css';
+import { IMAGE_PRO_ENABLED } from '@/lib/feature-flags';
 
 const TYPES = [
   { id: '정보형', icon: '📋', desc: '"N가지 팁" 숫자 리스트로 가치 전달' },
@@ -466,11 +467,13 @@ export default function ThreadsClient() {
               <div className={styles.toolName}>✍️ 블로그 글 생성기</div>
               <div className={styles.toolDesc}>업종·키워드 → 상위노출 블로그 글 작성</div>
             </a>
-            <a href="/blog-image-pro" className={styles.toolCardLink}>
-              <div className={styles.toolTag}>바로가기 →</div>
-              <div className={styles.toolName}>🖼️ 프리미엄 이미지</div>
-              <div className={styles.toolDesc}>블로그 글 분석 → AI 이미지 8장 생성</div>
-            </a>
+            {IMAGE_PRO_ENABLED && (
+              <a href="/blog-image-pro" className={styles.toolCardLink}>
+                <div className={styles.toolTag}>바로가기 →</div>
+                <div className={styles.toolName}>🖼️ 프리미엄 이미지</div>
+                <div className={styles.toolDesc}>블로그 글 분석 → AI 이미지 8장 생성</div>
+              </a>
+            )}
           </div>
         </div>
       </div>

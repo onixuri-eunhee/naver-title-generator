@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { clipCopy } from '@/lib/utils';
 import { getToken } from '@/lib/auth';
 import styles from './page.module.css';
+import { IMAGE_PRO_ENABLED } from '@/lib/feature-flags';
 
 const hints = {
   wedding: { label: '웨딩/결혼', tags: ['웨딩홀 비용', '스드메 가격', '웨딩드레스', '결혼 준비 순서', '웨딩 촬영', '신혼여행 추천'] },
@@ -537,11 +538,13 @@ export default function TitleGenerator() {
             <div className={styles.toolCardName}>블로그 글 생성기</div>
             <div className={styles.toolCardDesc}>업종 + 키워드 — 상위노출 블로그 글 작성</div>
           </a>
-          <a href="/blog-image-pro" className={styles.toolCard}>
-            <div className={`${styles.toolCardTag} ${styles.tagPro}`}>PRO</div>
-            <div className={styles.toolCardName}>프리미엄 이미지</div>
-            <div className={styles.toolCardDesc}>AI 사진 + 인포그래픽 — 블로그 이미지 8장 생성</div>
-          </a>
+          {IMAGE_PRO_ENABLED && (
+            <a href="/blog-image-pro" className={styles.toolCard}>
+              <div className={`${styles.toolCardTag} ${styles.tagPro}`}>PRO</div>
+              <div className={styles.toolCardName}>프리미엄 이미지</div>
+              <div className={styles.toolCardDesc}>AI 사진 + 인포그래픽 — 블로그 이미지 8장 생성</div>
+            </a>
+          )}
           <a href="/card-news" className={styles.toolCard}>
             <div className={`${styles.toolCardTag} ${styles.tagPro}`}>PRO</div>
             <div className={styles.toolCardName}>카드뉴스 생성기</div>
